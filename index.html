@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, noarchive">
-<title>萬物皆數 員工版</title>
+<title>萬物皆數</title>
 <style>
 :root{
   color-scheme:light;
@@ -678,7 +678,7 @@ body{
   .tabbar{flex-wrap:wrap;gap:6px 16px;}
   .tab-btn{white-space:nowrap;font-size:14px;padding:8px 2px 10px;}
 }
-/* ── 公司統編 · AI 解讀 ───────────────────────────── */
+/* ── 卡片小標與八星列表 ───────────────────────────── */
 .csection-label{font-size:11px;color:var(--ink-soft);letter-spacing:0.08em;margin-bottom:8px;}
 .plate-star-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
 .plate-star{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;
@@ -1508,7 +1508,6 @@ function convertToDigits(raw) {
 let hanziMode = 'address';
 const CLASS_TO_VAR = { good: 'var(--good)', warn: 'var(--warn)', mixed: 'var(--blue)' };
 const HANZI_HISTORY_KEY = 'qimen_hanzi_history_v1';
-// 「虎鐵」是地址門牌的分身：換算、八星、卡片都一樣，只差用途選項與想看什麼。
 const HANZI_MODE_LABEL = { address: '地址門牌', text: '萬用文字' };
 const isAddrLike = m => m === 'address';
 const HANZI_PLACEHOLDERS = {
@@ -1517,7 +1516,7 @@ const HANZI_PLACEHOLDERS = {
 };
 
 const hanziModeToggle = document.getElementById('hanziModeToggle');
-// 員工版：地址用途固定是住家
+// 地址用途固定是住家
 document.querySelectorAll('#addrLivingChips button').forEach(b => {
   b.addEventListener('click', () => b.classList.toggle('on'));
 });
@@ -1830,7 +1829,7 @@ pairAnalyzeBtn.addEventListener('click', () => {
 renderHanziHistoryList();
 
 /* ══════════════════════════════════════════════════════════════════
-   公司統編 · AI 解讀
+   AI 解讀（複製提示詞）
    ══════════════════════════════════════════════════════════════════
    排盤（宮位／八神／九星／八門／天干／地干、八星配對、五行生剋）全部
    在本機用固定對照表算，跟其他分頁同一組引擎，可重現、不需要連網。
@@ -1909,7 +1908,7 @@ function analyzePhoneForAi(c, question) {
 }
 
 /* ── 提示詞 ───────────────────────────────────────── */
-// 單宮六項＋五行統計的素材段落：手機號碼與奇門占卜共用。
+// 單宮六項＋五行統計的素材段落（手機號碼用）。
 function pushSingleGongMaterial(L, c, label = '六碼') {
   L.push(`起單宮用的${label}：${c.last6}（第1碼定宮位、第2碼定八神、第3碼定九星、第4碼定八門、第5碼定天干、第6碼定地干）`);
   L.push('');
@@ -2067,7 +2066,7 @@ async function copyPlainText(text) {
 
 const COPY_HINT = '按下會把提示詞複製到剪貼簿，貼到 Claude 或 ChatGPT，會得到一段 200 字內的總結';
 // 「複製提示詞」按鈕：複製失敗時把提示詞直接顯示出來讓人手動選取，不要假裝成功。
-// build() 回傳 null 代表目前沒有可用的盤（例如占卜還沒輸入六碼），就不動作。
+// build() 回傳 null 代表目前沒有可用的盤（例如還沒輸入號碼），就不動作。
 function wireCopyPrompt(btn, statusEl, outEl, build) {
   btn.addEventListener('click', async () => {
     const prompt = build();
